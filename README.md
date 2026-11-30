@@ -86,17 +86,6 @@ claude mcp add rainyun --env RAINYUN_API_KEY=你的key -- node /绝对路径/rai
 - `raw`：默认对列表类响应做摘要（id / 名称 / 状态 / IP / 到期 / 价格），传 true 拿完整 JSON
 - `timeout_ms`：默认 20000
 
-### 一下午省下来的两个坑
-
-**必填参数不校验就发出去**，拿回一句「输入参数无效」，还得自己猜。现在调用前先对定义检查：
-
-```
-缺少必填参数：query:options
-GET /product/rcs/ 的必填项：
-  query:options（分页、排序及筛选条件的 JSON 字符串，传 {} 使用默认值）
-```
-
-**88 个接口不对 API Key 开放**（`x-api-key-enabled: false`，发票、部分账单类都是）。以前调完才知道 403，现在搜索里直接标 `[API Key 不可用]`，调用前就拦住。
 
 ## 对话示例
 
@@ -115,10 +104,12 @@ GET /product/rcs/ 的必填项：
 ## 说明与限制
 
 - **stdio**，本地进程，没有常驻端口。API Key 只从 `RAINYUN_API_KEY` 读，不写进任何文件。
+- 调用前按 `openapi.json` 校验必填参数，缺了直接告诉你缺哪个、它是什么，请求不会发出去。
+- 88 个接口不对 API Key 开放（`x-api-key-enabled: false`，发票、部分账单类）。搜索结果里标 `[API Key 不可用]`，调用前拦截，不用等 403。
 - 请求固定 TLS 1.2：某些网络环境下 TLS 1.3 握手会被中间设备重置。
 - 写操作（重启、重装、删机器、续费）没有二次确认。改之前自己先 `dry_run`。
 - 接口定义来自雨云官方 OpenAPI 文档（`openapi.json`，v2.4）。文档更新了，换掉这个文件即可，代码不用动。
-- 88 个接口不对 API Key 开放，见上文。
+
 
 ## 目录结构
 
