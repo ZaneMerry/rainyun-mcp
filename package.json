@@ -1,0 +1,51 @@
+{
+  "name": "rainyun-mcp",
+  "version": "1.1.0",
+  "description": "雨云（RainYun）开放 API 的 MCP 服务：搜索接口、看定义、直接调用，覆盖 424 个接口。",
+  "type": "module",
+  "main": "src/index.js",
+  "bin": {
+    "rainyun-mcp": "src/index.js"
+  },
+  "exports": {
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "src",
+    "openapi.json",
+    "dsh",
+    "locale",
+    "icon.svg"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "check": "node --check src/index.js"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "rainyun",
+    "雨云",
+    "cloud",
+    "vps",
+    "api"
+  ],
+  "license": "MIT",
+  "author": "ZaneMerry",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ZaneMerry/rainyun-mcp.git"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0"
+  }
+}

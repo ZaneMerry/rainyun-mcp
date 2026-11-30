@@ -1,0 +1,24 @@
+# DSH（DeepSeek Harness）插件形态的模板。
+#
+# 用法：
+#   1. 复制成同级的 cordis.patch.yml
+#   2. 把 RAINYUN_PLUGIN_DIR 换成你 clone 下来的目录（Windows 写 C:/...，不要写反斜杠）
+#   3. 在 profile 的 package.json 里加依赖和 bundle：
+#        "@local/mcp-rainyun": "link:<你的 clone 目录>"
+#        并把 "@local/mcp-rainyun" 加进 dsh.profile.bundles
+#   4. pnpm install，然后重启 DSH 或重载该 bundle
+#
+# 密钥不写在这个文件里：优先读环境变量，没有就读本地密钥文件。
+- insert:
+    - id: rainyun-mcp
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: rainyun
+        transport: stdio
+        command: node
+        args:
+          - '<你的 clone 目录>/src/index.js'
+        env:
+          RAINYUN_API_KEY: !!js 'process.env.RAINYUN_API_KEY || ""'
+        toolCallTimeoutMs: 120000
+        failOnStartupError: false
